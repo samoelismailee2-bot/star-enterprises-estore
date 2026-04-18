@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star E Store | Developed by Star Enterprises</title>
+    <style>
+        /* --- CSS VARIABLES & RESET (Vibrant Theme) --- */
+        :root {
+            --primary: #007bff; /* Vibrant Blue */
+            --secondary: #e3f2fd; /* Light Sky Blue */
+            --text-dark: #212529;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --accent: #ff5722; /* Energetic Orange */
+            --bg-body: #f8f9fa; /* Clean White/Grey */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 2rem;
+            display: flex;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            border: 1px solid #dee2e6;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 1rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .admin-link {
+            color: var(--accent) !important;
+            font-weight: bold;
+            border: 2px solid var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), #0056b3);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cod-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .cta-btn {
+            background: var(--white);
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- FEATURES --- */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem 5%;
+            background: var(--white);
+            margin-top: -2rem;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+        }
+
+        .feature-box {
+            text-align: center;
+            max-width: 200px;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* --- PRODUCT GRID (Empty) --- */
+        .products-section {
+            padding: 2rem 5%;
+        }
+
+        .section-title {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            min-height: 200px;
+            border: 2px dashed #ccc;
+            padding: 2rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.2rem;
+            flex-direction: column;
+        }
+
+        /* --- ADMIN MODAL --- */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 200; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0,0,0,0.6); 
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 10px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {transform: translateY(-50px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+
+        .modal-content h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .modal-buttons button {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .btn-login {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        /* --- STAR BOT WIDGET --- */
+        .bot-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .bot-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        .bot-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 320px;
+            height: 420px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #eee;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from {transform: scale(0.8); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f4f6f8;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .bot-msg {
+            background: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            color: #333;
+        }
+
+        .user-msg {
+            background: var(--secondary);
+            color: var(--primary);
+            margin-left: auto;
+            border-bottom-right-radius: 2px;
+            font-weight: 600;
+        }
+
+        .chat-input-area {
+            padding: 10px;
+            background: white;
+            display: flex;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            margin-right: 10px;
+            outline: none;
+        }
+
+        .chat-input-area button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #343a40;
+            color: white;
+            padding: 2rem 5%;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 1.8rem; }
+            .search-bar { margin: 0.5rem 0; width: 100%; }
+            .chat-window { width: 90%; right: 5%; bottom: 90px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo" onclick="window.scrollTo(0,0)">Star E Store</div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search products here..." onkeypress="handleSearchEnter(event)">
+            <button onclick="performSearch()">🔍</button>
+        </div>
+        <div class="nav-links">
+            <a href="#" onclick="scrollToGrid()">Shop</a>
+            <a href="#" onclick="alert('Order History is currently empty.')">Orders</a>
+            <a href="#" class="admin-link" onclick="openAdmin()">Admin</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <span class="cod-badge">📦 Cash on Delivery Available</span>
+        <h1>Vibrant Shopping Experience</h1>
+        <p>Developed by Star Enterprises | Best Prices, Quality Assured</p>
+        <button class="cta-btn" onclick="scrollToGrid()">Shop Now</button>
+    </header>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="feature-box">
+            <span class="feature-icon">🚚</span>
+            <h3>Fast Delivery</h3>
+            <p>Next Day Dispatch.</p>
+        </div>
+        <div class="feature-box">
+            <span class="feature-icon">🛡️</span>
+            <h3>Star Assured</h3>
+            <p>Quality Checked.</p>
+        </div>
+        <div class="feature-box">
+            <span class="feature-icon">💵</span>
+            <h3>COD Payment</h3>
+            <p>Pay when you receive.</p>
+        </div>
+    </section>
+
+    <!-- Product Grid (Empty as requested) -->
+    <section class="products-section" id="shopSection">
+        <h2 class="section-title">Latest Products</h2>
+        <div class="grid" id="productGrid">
+            <p>Waiting for products to be added...</p>
+            <small>(Admin: Please log in to add products)</small>
+        </div>
+    </section>
+
+    <!-- STAR BOT WIDGET -->
+    <div class="bot-widget">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <span>🤖 Star Bot</span>
+                <span style="cursor: pointer; font-size: 1.2rem;" onclick="toggleChat()">✖</span>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="message bot-msg">
+                    Hello! I'm online. Ask me about COD, Orders, or Admin access.
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="userInput" placeholder="Type a message..." onkeypress="handleEnter(event)">
+                <button onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+        <button class="bot-btn" onclick="toggleChat()">🤖</button>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <h2>Admin Access</h2>
+            <input type="text" id="adminUser" placeholder="Username (admin)">
+            <input type="password" id="adminPass" placeholder="Password (1234)">
+            <div class="modal-buttons">
+                <button class="btn-login" onclick="checkAdmin()">Login</button>
+                <button class="btn-cancel" onclick="closeAdmin()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2023 Star E Store. Developed by Star Enterprises.</p>
+    </footer>
+
+    <!-- FULLY FUNCTIONAL JAVASCRIPT -->
+    <script>
+        // --- SEARCH FUNCTION ---
+        function scrollToGrid() {
+            document.getElementById('shopSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleSearchEnter(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value;
+            if(query.trim() === "") {
+                alert("Please enter a product name to search.");
+            } else {
+                alert(`Searching for: "${query}"\n(Note: The product grid is currently empty)`);
+                document.getElementById('searchInput').value = "";
+            }
+        }
+
+        // --- ADMIN SYSTEM ---
+        function openAdmin() {
+            document.getElementById('adminModal').style.display = 'flex';
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminModal').style.display = 'none';
+        }
+
+        function checkAdmin() {
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+
+            if (user === 'admin' && pass === '1234') {
+                closeAdmin();
+                alert("✅ Admin Logged In Successfully!\n\nYou now have access to manage products.");
+                // Here you would normally redirect to a dashboard
+                document.getElementById('productGrid').innerHTML = "<p style='color:green'>🔓 Admin Mode: Product Editor Ready</p>";
+            } else {
+                alert("❌ Access Denied.\n\nHint: User: admin | Pass: 1234");
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('adminModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // --- STAR BOT SYSTEM ---
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            if (chatWindow.style.display === 'flex') {
+                chatWindow.style.display = 'none';
+            } else {
+                chatWindow.style.display = 'flex';
+                document.getElementById('userInput').focus();
+            }
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            const chatBody = document.getElementById('chatBody');
+
+            if (message === "") return;
+
+            // 1. Display User Message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'message user-msg';
+            userDiv.textContent = message;
+            chatBody.appendChild(userDiv);
+            
+            input.value = "";
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // 2. Simulate Bot Thinking & Response
+            setTimeout(() => {
+                const botDiv = document.createElement('div');
+                botDiv.className = 'message bot-msg';
+                
+                const lowerMsg = message.toLowerCase();
+                
+                if (lowerMsg.includes('cod') || lowerMsg.includes('cash')) {
+                    botDiv.textContent = "Yes! We offer Cash on Delivery (COD) across India. Pay safely at your doorstep.";
+                } else if (lowerMsg.includes('admin') || lowerMsg.includes('login')) {
+                    botDiv.textContent = "You can access the Admin panel by clicking the 'Admin' button in the top menu.";
+                } else if (lowerMsg.includes('hello') || lowerMsg.includes('hi')) {
+                    botDiv.textContent = "Namaste! Welcome to Star E Store. How can I help?";
+                } else if (lowerMsg.includes('product') || lowerMsg.includes('add')) {
+                    botDiv.textContent = "Currently the grid is empty. An admin can add products soon.";
+                } else {
+                    botDiv.textContent = "I'm not sure about that. Try asking about 'COD' or 'Admin'.";
+                }
+
+                chatBody.appendChild(botDiv);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 600);
+        }
+    </script>
+</body>
+</html>
